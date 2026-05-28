@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>물리치료 임상실습 병원 종합 가이드</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-light: #dbeafe;
+      --success: #16a34a;
+      --success-light: #dcfce7;
+      --warning: #d97706;
+      --warning-light: #fef3c7;
+      --danger: #dc2626;
+      --gray: #6b7280;
+      --gray-light: #f9fafb;
+      --border: #e5e7eb;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      line-height: 1.6;
+      color: #374151;
+      background: #f3f4f6;
+    }
+
+    .container { max-width: 1200px; margin: 0 auto; }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, var(--primary) 0%, #3b82f6 100%);
+      color: white;
+      padding: 48px 24px;
+      text-align: center;
+    }
+    .header h1 { font-size: clamp(24px, 4vw, 32px); margin-bottom: 8px; }
+    .header p { opacity: 0.9; margin-bottom: 24px; }
+    .legend { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+    .legend span { 
+      background: rgba(255,255,255,0.2);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 14px;
+    }
+
+    /* Stats */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      padding: 32px 24px;
+    }
+    .stat-card {
+      background: white;
+      padding: 24px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+    .stat-number { font-size: 32px; font-weight: 800; color: var(--primary); }
+    .stat-label { color: var(--gray); margin-top: 4px; }
+
+    /* Section */
+    .section { padding: 32px 24px; }
+    .section-title {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 24px;
+      color: #1f2937;
+      border-left: 4px solid var(--primary);
+      padding-left: 16px;
+    }
+
+    /* Hospital Grid */
+    .hospital-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+    }
+    .hospital-card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .card-header {
+      padding: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .card-title { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+    .card-meta { color: var(--gray); font-size: 14px; }
+    .card-body { padding: 20px; }
+
+    .tag {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .tag.success { background: var(--success-light); color: var(--success); }
+    .tag.warning { background: var(--warning-light); color: var(--warning); }
+    .tag.danger { background: #fee2e2; color: var(--danger); }
+
+    .info-list { list-style: none; }
+    .info-list li {
+      padding: 6px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 14px;
+    }
+    .info-list li:last-child { border-bottom: none; }
+
+    /* Checklist */
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .checklist-card {
+      background: white;
+      padding: 24px;
+      border-radius: 12px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+    .checklist-title { font-size: 16px; font-weight: 700; margin-bottom: 16px; }
+    .checklist-card ul { list-style: none; }
+    .checklist-card li {
+      padding: 4px 0;
+      font-size: 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .checklist-card li::before {
+      content: '✓';
+      color: var(--success);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* Links Section */
+    .link-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+    .link-card {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      border: 1px solid var(--border);
+      transition: all 0.2s ease;
+    }
+    .link-card:hover {
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.15);
+      transform: translateY(-2px);
+    }
+    .link-icon {
+      font-size: 32px;
+      background: var(--primary-light);
+      width: 56px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+    }
+    .link-text strong {
+      display: block;
+      color: var(--primary);
+      font-size: 16px;
+      margin-bottom: 4px;
+    }
+    .link-text span {
+      font-size: 14px;
+      color: var(--gray);
+    }
+    
+    /* Highlighted Link Card for Hot Issues */
+    .link-card.highlight {
+      border-color: var(--warning);
+      background-color: #fffbeb;
+      position: relative;
+      overflow: hidden;
+    }
+    .link-card.highlight::before {
+      content: '필독';
+      position: absolute;
+      top: 0;
+      right: 0;
+      background: var(--danger);
+      color: white;
+      font-size: 10px;
+      font-weight: bold;
+      padding: 2px 12px;
+      border-bottom-left-radius: 8px;
+    }
+    .link-card.highlight:hover {
+      border-color: #d97706;
+      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.15);
+    }
+    .link-card.highlight .link-icon {
+      background: var(--warning-light);
+      color: #d97706;
+    }
+    .link-card.highlight .link-text strong {
+      color: #b45309;
+    }
+
+    /* Table */
+    .table-container { overflow-x: auto; }
+    table {
+      width: 100%;
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+      border-collapse: collapse;
+    }
+    th, td { padding: 12px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: var(--primary); color: white; font-weight: 600; }
+    tr:last-child td { border-bottom: none; }
+    .rating { color: #f59e0b; font-weight: 700; }
+
+    /* Footer */
+    .footer {
+      background: #1f2937;
+      color: #9ca3af;
+      text-align: center;
+      padding: 24px;
+      font-size: 14px;
+    }
+
+    @media (max-width: 768px) {
+      .header { padding: 32px 16px; }
+      .section { padding: 24px 16px; }
+      .legend { gap: 8px; }
+      .link-card { padding: 16px; }
+      .link-icon { font-size: 24px; width: 48px; height: 48px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Header -->
+  <header class="header">
+    <h1>🏥 물리치료 임상실습 병원 종합 가이드</h1>
+    <p>굿잡피티 · 물작메 카페 기반 40개 병원 실습 정보</p>
+    <div class="legend">
+      <span>✅ 본문 열람 가능</span>
+      <span>🔒 포인트/등급 필요</span>
+      <span>❌ 게시물 없음</span>
+    </div>
+  </header>
+
+  <!-- Stats -->
+  <section class="stats">
+    <div class="stat-card">
+      <div class="stat-number">40</div>
+      <div class="stat-label">조사 병원 수</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">3</div>
+      <div class="stat-label">무료 열람 가능</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">115</div>
+      <div class="stat-label">최다 후기 (세브란스)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">17</div>
+      <div class="stat-label">정보 부족 병원</div>
+    </div>
+  </section>
+
+  <!-- Top Hospitals -->
+  <section class="section">
+    <h2 class="section-title">⭐ 굿잡피티 평점 상위 병원</h2>
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>순위</th>
+            <th>병원명</th>
+            <th>평점</th>
+            <th>구분</th>
+            <th>소재</th>
+            <th>특징</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td><strong>영남대학교병원</strong></td>
+            <td><span class="rating">⭐ 5.2</span></td>
+            <td>상급종합</td>
+            <td>대구</td>
+            <td>체계적 온보딩, 빠른 피드백</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td><strong>하남보바스병원</strong></td>
+            <td><span class="rating">⭐ 4.9</span></td>
+            <td>재활병원</td>
+            <td>경기 하남</td>
+            <td>신경계 재활 중심</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td><strong>가톨릭대 부천성모병원</strong></td>
+            <td><span class="rating">⭐ 4.8</span></td>
+            <td>종합병원</td>
+            <td>경기 부천</td>
+            <td>다양한 케이스, 피드백 활발</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td><strong>연세대 신촌세브란스</strong></td>
+            <td><span class="rating">⭐ 4.6</span></td>
+            <td>상급종합</td>
+            <td>서울</td>
+            <td>최고급 시설, 115개 후기</td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td><strong>분당서울대학교병원</strong></td>
+            <td><span class="rating">⭐ 4.5</span></td>
+            <td>상급종합</td>
+            <td>경기 성남</td>
+            <td>치료사 전문성 최고</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Detailed Hospitals -->
+  <section class="section">
+    <h2 class="section-title">🔍 후기 확인 가능한 핵심 병원</h2>
+    <div class="hospital-grid">
+      
+      <div class="hospital-card">
+        <div class="card-header">
+          <h3 class="card-title">고려대학교 안산병원</h3>
+          <p class="card-meta">경기 안산 · 상급종합 · ⭐ 4.0</p>
+        </div>
+        <div class="card-body">
+          <span class="tag success">✅ 무료 열람 (2개)</span>
+          <ul class="info-list">
+            <li><strong>분위기:</strong> 화기애애하고 편안함</li>
+            <li><strong>실습:</strong> 옵저베이션 위주, 발표 부담 적음</li>
+            <li><strong>과제:</strong> 의학용어 1,000개 암기</li>
+            <li><strong>팁:</strong> 메모장 필수, 구내식당 저렴</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="hospital-card">
+        <div class="card-header">
+          <h3 class="card-title">건국대학교병원</h3>
+          <p class="card-meta">서울 광진구 · 상급종합 · ⭐ 3.9</p>
+        </div>
+        <div class="card-body">
+          <span class="tag danger">규율 엄격</span>
+          <ul class="info-list">
+            <li><strong>분위기:</strong> 매우 딱딱하고 FM식 운영</li>
+            <li><strong>실습:</strong> 매주 특강, SOAP 노트 4회</li>
+            <li><strong>복장:</strong> 랩가운 필수, 압박스타킹 권장</li>
+            <li><strong>준비:</strong> 사전 전공 공부 충분히</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="hospital-card">
+        <div class="card-header">
+          <h3 class="card-title">연세대학교 신촌세브란스</h3>
+          <p class="card-meta">서울 서대문구 · 상급종합 · ⭐ 4.6</p>
+        </div>
+        <div class="card-body">
+          <span class="tag warning">🔒 115개 후기</span>
+          <ul class="info-list">
+            <li><strong>시설:</strong> 국내 최고 수준</li>
+            <li><strong>케이스:</strong> 매우 다양함</li>
+            <li><strong>주의:</strong> 적극적 자세 필수</li>
+            <li><strong>팁:</strong> 선생님 이름 빠르게 외우기</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Checklist -->
+  <section class="section">
+    <h2 class="section-title">✅ 실습 준비 체크리스트</h2>
+    <div class="checklist-grid">
+      
+      <div class="checklist-card">
+        <h3 class="checklist-title">📚 사전 공부 필수</h3>
+        <ul>
+          <li>상·하지 근육 기시·정지·작용·신경</li>
+          <li>MMT (도수근력검사)</li>
+          <li>Gait cycle (보행 주기)</li>
+          <li>SCI, Stroke, UMN/LMN 차이</li>
+          <li>ASIA 장애척도</li>
+          <li>평가도구: TUG, BBS, MAS, 10MWT</li>
+          <li>SOAP 노트 작성법</li>
+        </ul>
+      </div>
+
+      <div class="checklist-card">
+        <h3 class="checklist-title">👔 복장 준비</h3>
+        <ul>
+          <li>흰색 카라티 (기본)</li>
+          <li>검정 슬랙스</li>
+          <li>단정한 신발 (운동화 금지)</li>
+          <li>실습 가운 + 이름표</li>
+          <li>압박스타킹 (장시간 서 있는 병원)</li>
+          <li>청바지·염색 금지</li>
+        </ul>
+      </div>
+
+      <div class="checklist-card">
+        <h3 class="checklist-title">📝 필수 지참물</h3>
+        <ul>
+          <li>수첩 · 볼펜 (메모 필수)</li>
+          <li>전공 서적 (아침 공부용)</li>
+          <li>현금 (구내식당)</li>
+          <li>개인 물통</li>
+        </ul>
+      </div>
+
+      <div class="checklist-card">
+        <h3 class="checklist-title">💡 실습 태도</h3>
+        <ul>
+          <li>절대 지각 금지 (5-10분 일찍 도착)</li>
+          <li>모르는 것 메모 후 복습하여 재답변</li>
+          <li>잡담·핸드폰 사용 자제</li>
+          <li>적극적 질문과 관찰</li>
+          <li>취업 목표라면 인상 관리 철저</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Useful Links Section -->
+  <section class="section">
+    <h2 class="section-title">🔗 유용한 실습 정보 링크</h2>
+    <div class="link-grid">
+      
+      <!-- Highlighted Hot Issue Card -->
+      <a href="https://law-2026-05.vercel.app/" target="_blank" rel="noopener noreferrer" class="link-card highlight">
+        <div class="link-icon">💡</div>
+        <div class="link-text">
+          <strong>[면접 대비] 의료기사법 개정 핫이슈</strong>
+          <span style="color: #92400e;">실습 중 임상 선생님의 기습 질문 완벽 대비 (요약 자료)</span>
+        </div>
+      </a>
+
+      <a href="https://www.goodjobpt.com/prac" target="_blank" rel="noopener noreferrer" class="link-card">
+        <div class="link-icon">🌐</div>
+        <div class="link-text">
+          <strong>실습병원리뷰: 굿잡피티</strong>
+          <span>전국 물리치료 실습병원 리얼 후기 검색</span>
+        </div>
+      </a>
+      
+      <a href="https://aujob.ansan.ac.kr/" target="_blank" rel="noopener noreferrer" class="link-card">
+        <div class="link-icon">🎓</div>
+        <div class="link-text">
+          <strong>AU 대학일자리플러스센터</strong>
+          <span>안산대학교 동문 선배 1:1 온라인 멘토링 신청</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+</div>
+
+<footer class="footer">
+  <p>📋 물리치료 임상실습 병원 가이드 | 자료 출처: 굿잡피티 · 물작메 네이버 카페</p>
+  <p style="margin-top: 8px; opacity: 0.7;">⚠️ 병원별 분위기와 규정은 연도·담당자에 따라 달라질 수 있습니다.</p>
+</footer>
+
+</body>
+</html>
